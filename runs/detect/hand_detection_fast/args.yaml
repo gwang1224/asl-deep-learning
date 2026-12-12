@@ -10,10 +10,10 @@ imgsz: 416
 save: true
 save_period: -1
 cache: disk
-device: cpu
+device: mps
 workers: 2
 project: null
-name: hand_detection_fast
+name: hand_detection_fast-4
 exist_ok: false
 pretrained: true
 cls_remap: true
@@ -113,4 +113,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: tracktrack.yaml
-save_dir: /Users/gracewang/cs344/asl-deep-learning/runs/detect/hand_detection_fast
+save_dir: /Users/gracewang/cs344/asl-deep-learning/runs/detect/hand_detection_fast-4
