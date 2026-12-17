@@ -6,13 +6,14 @@ from ultralytics import YOLO
 import tensorflow as tf
 
 
-MODEL_PATH = (Path(__file__).resolve().parent / "runs/detect/hand_detection_fast/weights/best.pt")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+MODEL_PATH = PROJECT_ROOT / "outputs/runs/detect/hand_detection_fast/weights/best.pt"
 CAMERA = 0
 CONFIDENCE = 0.5
-PADDING = 0.15
-CLASS_NAMES = list("ABCDEFGHIKLMNOPQRSTUVWXY")  # Training order; excludes J and Z.
+PADDING = 0.10
+CLASS_NAMES = list("ABCDEFGHIKLMNOPQRSTUVWXY")
 
-CLASSIFICATION_MODEL_PATH = Path(__file__).resolve().parent / "baseline_cnn.keras"
+CLASSIFICATION_MODEL_PATH = PROJECT_ROOT / "models/baseline_cnn_asl_dataset_flipped.keras"
 CLASSIFICATION_MODEL = tf.keras.models.load_model(CLASSIFICATION_MODEL_PATH, compile=False)
 
 
@@ -46,7 +47,7 @@ def main():
                 hand = frame[top:bottom, left:right]
                 hand_rgb = cv2.cvtColor(hand, cv2.COLOR_BGR2RGB)
                 hand_input = tf.image.resize(hand_rgb, (128, 128))
-                # The classifier's Rescaling layer handles division by 255.
+
                 batch = tf.expand_dims(hand_input, axis=0)
                 probabilities = CLASSIFICATION_MODEL(batch, training=False).numpy()[0]
                 class_id = int(probabilities.argmax())

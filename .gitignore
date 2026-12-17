@@ -1,3 +1,63 @@
-EgoHands-Public-hand-only-3/
-asl_processed/
-asl_unprocessed/
+# Local datasets (keep dataset documentation)
+/data/*
+!/data/README.md
+
+# Legacy dataset locations
+/EgoHands-Public-hand-only-3/
+/asl_processed/
+/asl_unprocessed/
+/asl_dataset/
+
+# Generated models and experiment outputs
+# Files already tracked by Git remain versioned.
+/models/*
+!/models/README.md
+/outputs/*
+!/outputs/README.md
+/runs/
+*.keras
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tflite
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+/build/
+/dist/
+*.egg-info/
+
+# Virtual environments and notebook checkpoints
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+/.aws/
+/.kaggle/
+kaggle.json
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+*~
