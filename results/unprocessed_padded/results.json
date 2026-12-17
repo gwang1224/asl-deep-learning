@@ -1,0 +1,15 @@
+{
+    "run_name": "unprocessed_padded",
+    "dataset": "unprocessed",
+    "model": "Landmark DNN",
+    "padding": true,
+    "padding_fraction": 0.2,
+    "detection_confidence": 0.5,
+    "model_complexity": 1,
+    "epochs_run": 30,
+    "detection_coverage": 0.9779166666666667,
+    "test_loss": 5.817078272229992e-05,
+    "test_accuracy": 1.0,
+    "test_macro_f1": 1.0,
+    "coverage_adjusted_accuracy": 0.9779166666666667
+}

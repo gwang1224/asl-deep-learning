@@ -1,0 +1,4 @@
+dataset,split,successful,failed,success_rate
+unprocessed,train,18814,386,0.9798958333333333
+unprocessed,val,2359,41,0.9829166666666667
+unprocessed,test,2347,53,0.9779166666666667
